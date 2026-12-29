@@ -5,15 +5,14 @@ class Solution:
         if x < 0:
             sign = -1
             x = -x
-
+        if sign == -1:
+            limit = 2**31
+        else:
+            limit = 2**31 - 1
         while x > 0:
             last_digit = x % 10
-            
-            if rev > (2**31 - last_digit) // 10:
-                return 0    
+            if rev > (limit - last_digit) // 10:
+                return 0
             rev = rev * 10 + last_digit
-            x //= 10
-        rev = rev*sign
-        if rev < -2**31 or rev > 2**31-1:
-            return 0
-        return rev
+            x = x//10
+        return rev*sign
